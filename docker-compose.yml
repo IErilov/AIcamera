@@ -1,0 +1,12 @@
+services:
+  app:
+    build:
+      dockerfile: ./src/visioncore/web/Dockerfile
+    container_name: app
+    ports:
+      - "8000:8000"
+    environment:
+      CAMERA_URL: ${CAMERA_URL:-0}
+    devices:
+      - "/dev/video0:/dev/video0"
+ 
